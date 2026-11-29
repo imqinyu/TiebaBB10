@@ -5,10 +5,40 @@ import bb.cascades 1.4
 Page {
     id: aboutPage
     objectName: "aboutPage"
+    property variant nav: null
+    property Page updateView
 
     titleBar: TitleBar {
         title: qsTr("关于")
     }
+
+    actions: [
+        ActionItem {
+            objectName: "checkUpdateAction"
+            title: qsTr("检查更新")
+            imageSource: "asset:///icons/ic_sync.png"
+            ActionBar.placement: ActionBarPlacement.OnBar
+            onTriggered: aboutPage.openUpdate()
+        }
+    ]
+
+    function openUpdate() {
+        if (! nav)
+            return
+        if (! updateView) {
+            updateView = updateDef.createObject(nav)
+            updateView.navigator = nav
+            updateView.updater = softwareUpdater
+        }
+        nav.push(updateView)
+    }
+
+    attachedObjects: [
+        ComponentDefinition {
+            id: updateDef
+            source: "SoftwareUpdatePage.qml"
+        }
+    ]
 
     ScrollView {
         Container {
@@ -33,6 +63,13 @@ Page {
                 text: qsTr("百度贴吧BB10")
                 textStyle {
                     base: SystemDefaults.TextStyles.TitleText
+                }
+            }
+            Label {
+                horizontalAlignment: HorizontalAlignment.Center
+                text: softwareUpdater.installedVersion
+                textStyle {
+                    base: SystemDefaults.TextStyles.SmallText
                 }
             }
 

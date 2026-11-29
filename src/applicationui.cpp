@@ -21,6 +21,7 @@
 #include "api/TbSignService.hpp"
 #include "api/TbFavoriteService.hpp"
 #include "model/TbThreadLibrary.hpp"
+#include "update/SoftwareUpdater.hpp"
 
 #include <bb/cascades/Application>
 #include <bb/cascades/QmlDocument>
@@ -69,6 +70,10 @@ ApplicationUI::ApplicationUI() :
     qml->setContextProperty("searchService", new tieba::TbSearchService(m_pTieba->apiClient(), m_pTieba->session(), this));
     qml->setContextProperty("signService", new tieba::TbSignService(m_pTieba->httpClient(), m_pTieba->session(), this));
 
+    // 软件更新：QML 里用 softwareUpdater 读取状态并触发检查/安装
+    SoftwareUpdater *updater = new SoftwareUpdater(this);
+    qml->setContextProperty("softwareUpdater", updater);
+
     // Create root object for the UI
     AbstractPane *root = qml->createRootObject<AbstractPane>();
 
@@ -78,6 +83,8 @@ ApplicationUI::ApplicationUI() :
     // 读取本地登录态。放在 setScene 之后，这样 QML 已经绑定好属性，
     // 能立刻反映登录状态。
     m_pTieba->init();
+
+    updater->start();
 }
 
 void ApplicationUI::registerQmlTypes()

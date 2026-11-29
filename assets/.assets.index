@@ -1,9 +1,10 @@
 1
-74
+81
 AboutPage.qml
 AccountManagePage.qml
 AuthorHeader.qml
 BaItem.qml
+barinstall.sh
 demos/BaItemDemo.qml
 demos/InBaPostItem.qml
 demos/ThreadItemDemo.qml
@@ -31,6 +32,7 @@ icons/grades/icon_grade_lv6.png
 icons/grades/icon_grade_lv7.png
 icons/grades/icon_grade_lv8.png
 icons/grades/icon_grade_lv9.png
+icons/GridIconDownloads.png
 icons/icon.png
 icons/icon_elite.png
 icons/icon_floorhost.png
@@ -54,6 +56,7 @@ icons/ic_search.png
 icons/ic_select_more.png
 icons/ic_set_reminder.png
 icons/ic_sort.png
+icons/ic_status.png
 icons/ic_sync.png
 icons/placeholder image.png
 images/BackgroundImage.jpg
@@ -69,8 +72,12 @@ ResultItem.qml
 SearchPage.qml
 SettingsPage.qml
 SignPage.qml
+SoftwareUpdatePage.qml
 SubPostsPage.qml
 ThreadCard.qml
 ThreadLibraryPage.qml
 ThreadPage.qml
+update-cacert.pem
+update-source.ini
+updatehis.md
 UserDetailPage.qml

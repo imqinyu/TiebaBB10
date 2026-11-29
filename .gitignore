@@ -38,6 +38,10 @@
 *.pfx
 *.keystore
 *.csk
+
+# 更新组件随包需要的配置与 CA（下面的通配符会一并挡掉，这里显式放行）
+!assets/update-source.ini
+!assets/update-cacert.pem
 *.csj
 .env
 .env.*

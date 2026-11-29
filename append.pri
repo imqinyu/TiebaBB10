@@ -38,6 +38,7 @@ BBTIEBA_TIEBA_SOURCES = \
     $$files($$BASEDIR/src/tieba/session/*.cpp) \
     $$files($$BASEDIR/src/tieba/model/*.cpp) \
     $$files($$BASEDIR/src/tieba/api/*.cpp) \
+    $$files($$BASEDIR/src/update/*.cpp) \
     $$quote($$BASEDIR/src/TiebaController.cpp)
 
 BBTIEBA_TIEBA_HEADERS = \
@@ -46,6 +47,7 @@ BBTIEBA_TIEBA_HEADERS = \
     $$files($$BASEDIR/src/tieba/session/*.hpp) \
     $$files($$BASEDIR/src/tieba/model/*.hpp) \
     $$files($$BASEDIR/src/tieba/api/*.hpp) \
+    $$files($$BASEDIR/src/update/*.hpp) \
     $$quote($$BASEDIR/src/TiebaController.hpp)
 
 # 先恢复成正斜杠形式（IDE 生成的 config.pri 就是这种写法）
@@ -97,6 +99,13 @@ LIBS += -lz
 #     顺序，所以写在这里就行。
 # ---------------------------------------------------------------------------
 LIBS += -lbbsystem
+
+# ---------------------------------------------------------------------------
+# 3c) 更新组件：bbdata（JsonDataAccess）、bbsystem（提示/对话框）、
+#     bbcascadespickers（本地 BAR 选择）以及 curl/openssl（HTTPS 下载与校验）。
+#     少了它们会在链接阶段报 DSO missing from command line。
+# ---------------------------------------------------------------------------
+LIBS += -lbb -lbbdata -lbbcascadespickers -lcurl -lssl -lcrypto
 
 # ---------------------------------------------------------------------------
 # 4) Qt 网络模块（QNetworkAccessManager 等）
